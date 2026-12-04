@@ -2019,16 +2019,6 @@ if(ft){var fl='<div class="xm-flights" aria-hidden="true">';for(var k=0;k<18;k++
  ft.insertBefore(el(fl),ft.firstChild);
 }
 
-// 9. countdown
-var bar=document.getElementById('xmBar');
-var CD={el:['Απομένουν {n} ημέρες','Αύριο είναι Χριστούγεννα!','Σήμερα είναι Χριστούγεννα!'],en:['{n} days to Christmas','Christmas is tomorrow!','Merry Christmas today!'],bg:['{n} дни до Коледа','Утре е Коледа!','Днес е Коледа!'],ro:['{n} zile până la Crăciun','Mâine e Crăciunul!','Azi e Crăciunul!']};
-var pill=el('<span class="xm-cd" id="xmCd"></span>');if(bar)bar.insertBefore(pill,bar.children[2]||null);
-function cd(){
- var L=(document.documentElement.lang||'el').slice(0,2),t=CD[L]||CD.en,now=new Date(),y=now.getFullYear();
- var a=new Date(y,now.getMonth(),now.getDate()),x=new Date(y,11,25),n=Math.round((x-a)/864e5);
- pill.textContent=n>1?t[0].replace('{n}',n):n===1?t[1]:n===0?t[2]:'';
-}
-cd();new MutationObserver(cd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
