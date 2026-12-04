@@ -874,6 +874,56 @@ section.intro a,section.intro button{pointer-events:auto}
   #timokatalogos tr.annual-plan td:last-child{white-space:nowrap}
 }
 </style>
+<style id="xmas-css">
+/* ===== Christmas theme (remove this block + #xmas-js to undo) ===== */
+#xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.xm-bar{position:relative;z-index:6;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;text-align:center;padding:9px 16px;color:#fff;font:600 16px/1.3 Barlow,Arial,sans-serif;letter-spacing:.02em;
+background:repeating-linear-gradient(135deg,#b3202a 0 22px,#9a1620 22px 44px);border-bottom:3px solid #f2c230}
+.xm-bar b{font:800 22px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.04em;color:#fff}
+.xm-bar svg{width:20px;height:20px;flex:none}
+@keyframes xmTw{0%,100%{opacity:1;filter:drop-shadow(0 0 5px var(--g))}50%{opacity:.35;filter:none}}
+.xm-foot{margin:0 0 10px;font:800 22px "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.05em;color:#f2c230;text-align:center}
+@media (max-width:640px){.xm-bar{font-size:14px;padding:8px 12px}.xm-bar b{font-size:19px}.xm-cd{font-size:12px;padding:2px 8px;gap:4px}}
+</style>
+<style id="xmas-css2">
+/* ===== Christmas extras ===== */
+/* candy-cane heading underline */
+/* santa hat on logo */
+.brand{position:relative}
+.xm-hat{position:absolute;left:-10px;top:-16px;width:clamp(30px,46%,54px);height:auto;transform:rotate(-14deg);pointer-events:none;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+/* hanging baubles */
+/* stars */
+/* flying sleigh */
+/* snow drift under hero + on footer */
+/* card ornaments (inside the card: cards clip overflow) */
+.fcard,.ab-item,.box{position:relative}
+.xm-orn{position:absolute;top:10px;right:14px;width:44px;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.xm-orn svg{display:block;width:100%;height:auto}
+.xm-orn.xo0{transform:rotate(8deg);width:50px}
+.xm-orn.xo1{width:32px;transform:rotate(8deg)}
+.xm-orn.xo2{width:50px}
+.xm-orn.xo3{width:30px;top:0;transform-origin:50% 0;animation:xmSw 4.5s ease-in-out infinite}
+.xm-orn.xo4{width:24px;transform:rotate(10deg)}
+.xm-orn.xo5{width:40px;transform:rotate(12deg)}
+.ab-item .xm-orn{right:12px;top:6px}
+.ab-item .xm-orn.xo0{width:32px;transform:rotate(8deg)}
+@keyframes xmSw{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+@media (max-width:640px){.xm-orn{right:8px;top:8px}.xm-orn.xo2{width:38px}.xm-orn.xo3{width:22px;top:0}.xm-orn.xo4{width:18px}.xm-orn.xo5{width:30px}}
+@media (prefers-reduced-motion:reduce){.xm-orn.xo3{animation:none}}
+/* countdown pill */
+.xm-cd{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#b3202a;border-radius:999px;padding:3px 12px;font:800 17px/1.2 "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.03em}
+.xm-cd:empty{display:none}
+/* footer lights */
+.xm-flights{display:flex;justify-content:center;gap:14px;margin:0 0 10px}
+.xm-flights i{width:9px;height:13px;border-radius:50%;background:#ff3b4a;box-shadow:0 0 8px #ff3b4a;animation:xmTw 2s ease-in-out infinite;--g:#ff3b4a}
+.xm-flights i:nth-child(4n+2){background:#f2c230;box-shadow:0 0 8px #f2c230;--g:#f2c230;animation-delay:-.5s}
+.xm-flights i:nth-child(4n+3){background:#35d07f;box-shadow:0 0 8px #35d07f;--g:#35d07f;animation-delay:-1s}
+.xm-flights i:nth-child(4n){background:#5aa9ff;box-shadow:0 0 8px #5aa9ff;--g:#5aa9ff;animation-delay:-1.5s}
+@media (prefers-reduced-motion:reduce){.xm-flights i{animation:none}}
+/* mobile-only size tweaks (kept last so they win) */
+@media (max-width:640px){.xm-hat{width:clamp(22px,36%,34px);left:-6px;top:-10px}.xm-foot{font-size:16px;letter-spacing:.02em;margin-bottom:8px}.xm-flights{gap:8px;overflow:hidden}.xm-flights i{flex:none;width:7px;height:10px}}
+@media (max-width:640px){.ab-item .xm-orn.xo0{width:26px;right:8px;top:6px}}
+</style>
 </head>
 <body id="page-top">
 <a class="zfab" id="zFab" href="https://maps.app.goo.gl/oUYkTYpB6SWriJ6D9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Οδηγίες διαδρομής</span></a>
@@ -1895,6 +1945,90 @@ html[data-zl="el"] .lgl-en,html:not([data-zl="el"]) .lgl-el{display:none}
   function update(){subtitle.textContent=translations[selector.value]||translations.en;}
   selector.addEventListener('change',update);
   update();
+})();
+</script>
+<div class="xm-bar" id="xmBar" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 6h-2.5l3.5 5h-3l3.5 5H5l3.5-5h-3L9 8H6.5z" fill="#35d07f" stroke="#fff" stroke-width="1"/><rect x="10.5" y="18" width="3" height="4" fill="#8a5a2b"/><path d="M12 .5l.7 1.4 1.5.2-1.1 1 .3 1.5L12 3.9l-1.4.7.3-1.5-1.1-1 1.5-.2z" fill="#f2c230"/></svg><b id="xmT">Καλά Χριστούγεννα!</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 6h-2.5l3.5 5h-3l3.5 5H5l3.5-5h-3L9 8H6.5z" fill="#35d07f" stroke="#fff" stroke-width="1"/><rect x="10.5" y="18" width="3" height="4" fill="#8a5a2b"/></svg></div>
+<canvas id="xmas-snow" aria-hidden="true"></canvas>
+<script id="xmas-js">
+(function(){
+var T={
+ el:['Καλά Χριστούγεννα!','','Καλές Γιορτές'],
+ en:['Merry Christmas!','','Happy Holidays'],
+ bg:['Весела Коледа!','','Весели празници'],
+ ro:['Crăciun fericit!','La mulți ani 2027 din partea echipei ZSB Parking.','Sărbători fericite']
+};
+function apply(){
+ var L=(document.documentElement.lang||'el').slice(0,2),t=T[L]||T.en;
+ var a=document.getElementById('xmT'),b=document.getElementById('xmS'),c=document.getElementById('xmF');
+ if(a)a.textContent=t[0]; if(b)b.textContent=t[1]; if(c)c.textContent=t[2];
+}
+var hero=document.getElementById('top');
+var bar=document.getElementById('xmBar');
+var ab=document.getElementById('about');
+if(bar){if(ab)ab.parentNode.insertBefore(bar,ab);else if(hero)hero.parentNode.insertBefore(bar,hero.nextSibling);}
+var ft=document.querySelector('footer');
+if(ft){var p=document.createElement('p');p.className='xm-foot';p.id='xmF';p.textContent='';ft.insertBefore(p,ft.firstChild);}
+apply();
+new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+// snow
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var cv=document.getElementById('xmas-snow'),cx=cv.getContext('2d'),W,H,D,fl=[],run=true;
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+ var n=Math.round(Math.min(110,Math.max(40,W/14)));
+ while(fl.length<n)fl.push(mk(true)); fl.length=n;}
+function mk(init){return{x:Math.random()*W,y:init?Math.random()*H:-10,r:1+Math.random()*2.6,v:.35+Math.random()*.9,s:Math.random()*Math.PI*2,w:.4+Math.random()*.8,o:.45+Math.random()*.5};}
+function tick(){
+ if(!run)return;
+ cx.clearRect(0,0,W,H);cx.fillStyle='#fff';
+ for(var i=0;i<fl.length;i++){var f=fl[i];f.s+=.012;f.y+=f.v;f.x+=Math.sin(f.s)*f.w;
+  if(f.y>H+10||f.x<-20||f.x>W+20){fl[i]=mk(false);fl[i].x=Math.random()*W;continue;}
+  cx.globalAlpha=f.o;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();}
+ requestAnimationFrame(tick);
+}
+addEventListener('resize',size);
+document.addEventListener('visibilitychange',function(){var was=run;run=!document.hidden;if(run&&!was)tick();});
+size();tick();
+})();
+</script>
+<script id="xmas-js2">
+(function(){
+function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild;}
+var S='http://www.w3.org/2000/svg';
+var hero=document.getElementById('top');
+
+// 1. Santa hat on the logo
+var br=document.querySelector('.hero3d .brand')||document.querySelector('.brand');
+if(br)br.appendChild(el('<svg class="xm-hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44C8 20 26 4 50 8c-8 2-12 8-13 14 8 4 15 12 17 22z" fill="#d6232f"/><path d="M4 42c14 6 38 6 58 0l-2 10C42 58 20 58 6 52z" fill="#fff"/><circle cx="52" cy="9" r="7" fill="#fff"/></svg>'));
+
+// 6. card ornaments (pattern: bow, stocking, holly, bauble, candy cane, star)
+var O=[
+'<svg viewBox="0 0 60 40"><path d="M30 24C20 6 4 2 4 14s14 14 26 10z" fill="#d6232f"/><path d="M30 24C40 6 56 2 56 14S42 28 30 24z" fill="#d6232f"/><path d="M30 24C22 30 16 38 12 38M30 24c8 6 14 14 18 14" stroke="#b3202a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="30" cy="22" r="6" fill="#f2c230"/></svg>',
+'<svg viewBox="0 0 50 64"><path d="M12 6h22v26c0 6 12 6 14 16 1 8-8 12-16 10-10-2-20-8-20-22z" fill="#d6232f"/><path d="M8 4h30c2 0 3 2 3 4v6H5V8c0-2 1-4 3-4z" fill="#fff"/><path d="M16 26h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M34 52c6 2 11-2 10-8" stroke="#1b8a4a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="12" cy="3" r="2.4" fill="#f2c230"/></svg>',
+'<svg viewBox="0 0 60 44"><path d="M30 24c-4-10-14-16-26-12 4 10 14 16 26 12zM30 24c4-10 14-16 26-12-4 10-14 16-26 12zM30 24c-8 4-12 12-10 20 8 0 14-8 10-20z" fill="#1b8a4a"/><path d="M30 24c-4-6-10-9-18-8M30 24c4-6 10-9 18-8" stroke="#0f5e30" stroke-width="1.6" fill="none"/><circle cx="26" cy="26" r="4.6" fill="#d6232f"/><circle cx="35" cy="26" r="4.6" fill="#d6232f"/><circle cx="30.5" cy="32" r="4.6" fill="#d6232f"/></svg>',
+'<svg viewBox="0 0 40 64"><line x1="20" y1="0" x2="20" y2="22" stroke="#d8d8d8" stroke-width="1.6"/><rect x="15" y="20" width="10" height="7" rx="2" fill="#caa23a"/><circle cx="20" cy="44" r="18" fill="#d6232f"/><path d="M8 40a14 14 0 0 1 10-11" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M3 48q17 9 34 0" stroke="#f2c230" stroke-width="3" fill="none"/></svg>',
+'<svg viewBox="0 0 44 60"><path d="M34 54V18a14 14 0 0 0-28 0v4" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 54V18a14 14 0 0 0-28 0v4" fill="none" stroke="#d6232f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/><path d="M34 54V18a14 14 0 0 0-28 0v4" fill="none" stroke="#a31822" stroke-width="1.5" stroke-linecap="round" opacity=".5" transform="translate(5 0)"/></svg>',
+'<svg viewBox="0 0 50 50"><path d="M25 2l6.5 14.5L47 18l-11.5 10.5L38.8 44 25 36l-13.8 8 3.3-15.5L3 18l15.5-1.5z" fill="#f2c230" stroke="#d99a00" stroke-width="2" stroke-linejoin="round"/><circle cx="25" cy="25" r="4" fill="#fff" opacity=".6"/></svg>'
+];
+var cards=document.querySelectorAll('.fcard,.ab-item');
+cards.forEach(function(c,i){var k=i%O.length;var d=el('<div class="xm-orn xo'+k+'" aria-hidden="true">'+O[k]+'</div>');c.appendChild(d);});
+
+// 8. footer lights + snow edge
+var ft=document.querySelector('footer');
+if(ft){var fl='<div class="xm-flights" aria-hidden="true">';for(var k=0;k<18;k++)fl+='<i></i>';fl+='</div>';
+ ft.insertBefore(el(fl),ft.firstChild);
+}
+
+// 9. countdown
+var bar=document.getElementById('xmBar');
+var CD={el:['Απομένουν {n} ημέρες','Αύριο είναι Χριστούγεννα!','Σήμερα είναι Χριστούγεννα!'],en:['{n} days to Christmas','Christmas is tomorrow!','Merry Christmas today!'],bg:['{n} дни до Коледа','Утре е Коледа!','Днес е Коледа!'],ro:['{n} zile până la Crăciun','Mâine e Crăciunul!','Azi e Crăciunul!']};
+var pill=el('<span class="xm-cd" id="xmCd"></span>');if(bar)bar.insertBefore(pill,bar.children[2]||null);
+function cd(){
+ var L=(document.documentElement.lang||'el').slice(0,2),t=CD[L]||CD.en,now=new Date(),y=now.getFullYear();
+ var a=new Date(y,now.getMonth(),now.getDate()),x=new Date(y,11,25),n=Math.round((x-a)/864e5);
+ pill.textContent=n>1?t[0].replace('{n}',n):n===1?t[1]:n===0?t[2]:'';
+}
+cd();new MutationObserver(cd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
